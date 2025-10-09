@@ -4,7 +4,7 @@ from api.models import User, Restaurant, Category, Dish, FavoriteRestaurant, Fav
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'name', 'role']
+        fields = ['id', 'name']
 
 class RestaurantSerializer(serializers.ModelSerializer):
     class Meta:

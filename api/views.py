@@ -124,7 +124,7 @@ class DishDetailV(APIView):
         dish.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
-class FavoriteRestaurantV(APIView):
+class FavoriteRestaurantV(APIView): #will be redone
     def get(self, request):
         favorites = FavoriteRestaurant.objects.all()
         serializer = FavoriteRestaurantSerializer(favorites, many=True)
@@ -141,7 +141,7 @@ class FavoriteRestaurantV(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-class FavoriteRestaurantDetailV(APIView):
+class FavoriteRestaurantDetailV(APIView): #will be redone
     def get_object(self, pk):
         try:
             return FavoriteRestaurant.objects.get(pk=pk)
@@ -154,7 +154,7 @@ class FavoriteRestaurantDetailV(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class FavoriteDishV(APIView):
+class FavoriteDishV(APIView):#will be redone
     def get(self, request):
         favorites = FavoriteDish.objects.all()
         serializer = FavoriteDishSerializer(favorites, many=True)
@@ -171,7 +171,7 @@ class FavoriteDishV(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-class FavoriteDishDetailV(APIView):
+class FavoriteDishDetailV(APIView): #will be redone
     def get_object(self, pk):
         try:
             return FavoriteDish.objects.get(pk=pk)

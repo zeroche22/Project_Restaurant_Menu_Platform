@@ -11,9 +11,9 @@ urlpatterns = [
     path('dishes/', DishV.as_view(), name='dish-list'),
     path('dishes/<int:pk>/', DishDetailV.as_view(), name='dish-detail'),
 
-    path('favorites/restaurants/', FavoriteRestaurantV.as_view(), name='favorite-restaurant-list'),
-    path('favorites/restaurants/<int:pk>/', FavoriteRestaurantDetailV.as_view(), name='favorite-restaurant-detail'),
+    path('favorites/restaurants/', FavoriteRestaurantV.as_view(), name='favorite-restaurant-list'),#will be redone
+    path('favorites/restaurants/<int:pk>/', FavoriteRestaurantDetailV.as_view(), name='favorite-restaurant-detail'),#will be redone
 
-    path('favorites/dishes/', FavoriteDishV.as_view(), name='favorite-dish-list'),
-    path('favorites/dishes/<int:pk>/', FavoriteDishDetailV.as_view(), name='favorite-dish-detail'),
+    path('favorites/dishes/', FavoriteDishV.as_view(), name='favorite-dish-list'), #will be redone
+    path('favorites/dishes/<int:pk>/', FavoriteDishDetailV.as_view(), name='favorite-dish-detail'),#will be redone
 ]

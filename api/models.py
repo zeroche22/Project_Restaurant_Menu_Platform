@@ -2,20 +2,9 @@ from django.db import models
 
 
 class User(models.Model):
-    name = models.CharField(max_length=100)
-    ROLE_CHOICES = [
-        ('customer','Клієнт'),
-        ('restaurant_admin', 'Адмін_ресторану'),
-        ('super admin', 'Супер_адмін')
-    ]
-    role = models.CharField(
-        max_length=20,
-        choices=ROLE_CHOICES,
-        default='customer'
-    )
-
-    def __str__(self):
-        return f"{self.username} ({self.get_role_display()})"
+    #i want change user model. I want to use the built-in Django user model.
+    # This part will serve as a placeholder until I rework this structure.
+    name = models.CharField(max_length=255)
 
 class Restaurant(models.Model):
     name = models.CharField(max_length=255)
