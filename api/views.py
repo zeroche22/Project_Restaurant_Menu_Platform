@@ -89,8 +89,8 @@ class DishDetailV(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 class FavoriteV(APIView):
+    permission_classes = [IsAuthenticated]
     def get(self, request):
-        permission_classes = [IsAuthenticated]
         favorites = Favorite.objects.filter(user=request.user)
         serializer = FavoriteSerializer(favorites, many=True)
         return Response(serializer.data)

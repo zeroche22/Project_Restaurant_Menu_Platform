@@ -19,7 +19,7 @@ class RegisterSerializer(serializers.Serializer):
 
     def validate_email(self, value):
         try:
-            valid = validate_email(value)
+            valid = validate_email(value, check_deliverability=False)
             email = valid.normalized
         except EmailNotValidError as e:
             raise serializers.ValidationError(f"Email is invalid: {str(e)}")

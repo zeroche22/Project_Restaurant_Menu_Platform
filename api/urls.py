@@ -9,5 +9,5 @@ urlpatterns = [
     path('dishes/<int:pk>/', DishDetailV.as_view(), name='dish-detail'),
 
     path('favorite/', FavoriteV.as_view(), name='favorite-dish-list'),
-    path('favorite/<int:pk>/', FavoriteDetailV.as_view(), name='favorite-dish-list'),
+    path('favorite/<int:pk>/', FavoriteDetailV.as_view(), name='favorite-dish-detail'),
 ]
