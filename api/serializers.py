@@ -1,32 +1,33 @@
 from rest_framework import serializers
-from api.models import User, Restaurant, Category, Dish, FavoriteRestaurant, FavoriteDish
+from api.models import  Restaurant, Dish, Favorite
 
-class UserSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = User
-        fields = ['id', 'name']
 
 class RestaurantSerializer(serializers.ModelSerializer):
     class Meta:
         model = Restaurant
-        fields = ['id', 'name', 'description', 'cuisine', 'contact']
-
-class CategorySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Category
-        fields = ['id', 'restaurant', 'name']
+        fields = '__all__'
 
 class DishSerializer(serializers.ModelSerializer):
     class Meta:
         model = Dish
-        fields = ['id', 'restaurant', 'category', 'name', 'description', 'ingredients', 'price']
+        fields = '__all__'
 
-class FavoriteRestaurantSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = FavoriteRestaurant
-        fields = ['id', 'user', 'restaurant']
+class FavoriteSerializer(serializers.ModelSerializer):
+    user = serializers.HiddenField(default=serializers.CurrentUserDefault())
+    dish = serializers.PrimaryKeyRelatedField(
+        queryset=Dish.objects.all()
+    )
+    restaurant = serializers.PrimaryKeyRelatedField(
+        queryset=Restaurant.objects.all()
+    )
 
-class FavoriteDishSerializer(serializers.ModelSerializer):
     class Meta:
-        model = FavoriteDish
-        fields = ['id', 'user', 'dish']
+        model = Favorite
+        fields = ['id', 'user', 'dish', 'restaurant']
+
+    def to_representation(self, instance):
+        representation = super().to_representation(instance)
+        representation['dish'] = DishSerializer(instance.dish).data
+        representation['restaurant'] = RestaurantSerializer(instance.restaurant).data
+        return representation
+
