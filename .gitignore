@@ -1,4 +1,9 @@
 /.idea
 /.venv
 /db.sqlite3
-/__pycache__
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+./.coverage
+/.coverage

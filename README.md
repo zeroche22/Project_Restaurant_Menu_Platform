@@ -61,3 +61,12 @@ Also, we need an **About Us** page with info about the platform.
 ### database schema:
 
 ![Database Schema](images/diag1.png)
+
+# To run project:
+```bash
+   python manage.py runserver
+```
+## To run tests
+```bash
+   pytest
+```
